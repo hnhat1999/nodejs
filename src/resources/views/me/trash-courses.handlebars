@@ -1,0 +1,87 @@
+<div class="mt-4">
+  <div>
+    <a href="/me/stored/courses">quay lai khoa hoc</a>
+<h3 style="text-align: center;">thung rac</h3>
+
+  </div>
+  
+  <table class="table mt-4">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Tên khoá học</th>
+        <th scope="col">Trình độ</th>
+        <th scope="col" colspan="2">Thời gian tạo</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each courses}}
+      <tr>
+        <th scope="row">{{inc @index}}</th>
+        <td>{{this.name}}</td>
+        <td>{{this.level}}</td>
+        <td>{{this.createdAt}}</td> 
+        <td>
+          <a href="" class="btn btn-link btn-restore" data-id="{{this._id}}">Khoi phuc</a>
+          <a href="" class="btn btn-link" data-bs-toggle="modal" data-bs-target="#delete-course" data-id="{{this._id}}">Xoá vinh vien</a>
+        </td> 
+      </tr>
+      {{else}}
+      <tr>
+          <td colspan="5" class="text-center"> Thung rac trong
+           
+          </td>
+      </tr>
+        
+      {{/each}}
+    </tbody>
+  </table>
+</div>
+
+{{!-- confirm delete modal-boostrap --}}
+<!-- Modal -->
+<!-- Modal -->
+<div class="modal fade" id="delete-course" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <!-- Bổ sung form -->
+    <form method="POST" id="delete-form">
+      <input type="hidden" name="_method" value="DELETE" />
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Xóa khóa học</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          Bạn có chắc chưa? Tôi cho bạn suy nghĩ lại
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-danger">Xóa bỏ</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<form id="restore-courses-form" method="post"></form>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  const deleteModal = document.getElementById('delete-course');
+  const deleteForm = document.getElementById('delete-form');
+  const btnRestore = $('.btn-restore')
+  var restoreForm = document.getElementById('restore-courses-form');
+
+  deleteModal.addEventListener('show.bs.modal', function (event) {
+    const button = event.relatedTarget; // Nút vừa được bấm
+    const courseId = button.getAttribute('data-id'); // Lấy data-id
+    deleteForm.setAttribute('action', `/courses/${courseId}/destroy?_method=DELETE`);
+  });
+  
+  btnRestore.click(function(e){
+    e.preventDefault();
+
+    var coursesId = $(this).data('id');
+    restoreForm.action = '/courses/' + coursesId +'/restore?_method=PATCH';
+    restoreForm.submit();
+  })
+</script>

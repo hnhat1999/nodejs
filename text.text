@@ -1,0 +1,21 @@
+1. tạo project nodejs
+npm install -y
+
+2. tạo thư viện framework express
+npm install express
+
+3. cài nodemon
+npm install nodemon --save-dev
+
+4. cài morgan
+npm install morgan --save-dev
+
+5.cài sass ( scss)
+npm install sass --save-dev
+npm i mongoose-slug-generator  
+
+the form trong html k ho tro method put nen phai dung thu vien nay:
+npm install method-override
+
+xóa mềm (soft delete)
+npm install mongoose-delete

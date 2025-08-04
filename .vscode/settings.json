@@ -1,0 +1,10 @@
+{
+    "[handlebars]": {
+      "editor.defaultFormatter": "HookyQR.beautify",
+      "editor.formatOnSave": true
+    },
+    "files.associations": {
+      "*.handlebars": "handlebars"
+    }
+  }
+  
